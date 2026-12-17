@@ -3,11 +3,15 @@
 {% block title %}{% if object %}Edit Member{% else %}Add Member{% endif %}{% endblock %}
 
 {% block content %}
-<h1>{% if object %}Edit Member{% else %}Add Member{% endif %}</h1>
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button class="button" type="submit">Save</button>
-    <a class="button secondary" href="{% url 'gym:member-list' %}">Cancel</a>
-</form>
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <h1 class="mb-3">{% if object %}Edit Member{% else %}Add Member{% endif %}</h1>
+        <form method="post" class="bg-white border rounded p-4">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="btn btn-primary" type="submit">Save</button>
+            <a class="btn btn-outline-secondary" href="{% url 'gym:member-list' %}">Cancel</a>
+        </form>
+    </div>
+</div>
 {% endblock %}
