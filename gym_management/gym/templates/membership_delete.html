@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Membership{% endblock %}
+
+{% block content %}
+<h1>Delete Membership</h1>
+<p>Are you sure you want to delete the <strong>{{ object.name }}</strong> membership plan?</p>
+<form method="post">
+    {% csrf_token %}
+    <button class="button danger" type="submit">Delete</button>
+    <a class="button secondary" href="{% url 'gym:membership-list' %}">Cancel</a>
+</form>
+{% endblock %}

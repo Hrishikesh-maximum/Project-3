@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Gym Members{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>Gym Members</h1>
+    <a class="button" href="{% url 'gym:member-add' %}">Add Member</a>
+    <a class="button secondary" href="{% url 'gym:membership-list' %}">Manage Memberships</a>
+</div>
+
+<table>
+    
+    <tbody>
+        {% for member in members %}
+        <tr>
+            <td>{{ member.name }}</td>
+            <td>{{ member.age }}</td>
+            <td>{{ member.city }}</td>
+            <td>{{ member.membership }}</td>
+            <td>
+                <a class="button secondary" href="{% url 'gym:member-edit' member.pk %}">Edit</a>
+                <a class="button danger" href="{% url 'gym:member-delete' member.pk %}">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No members have been added yet.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
